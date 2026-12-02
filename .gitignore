@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data propia
+data/
+# Clip de prueba con la cara del usuario
+tests/data/face_clip/
+
+# Modelos descargados (scripts/download_model.py)
+models/
+
+# Grabaciones del experimento de estimadores (contienen la cara del usuario)
+recordings/
+
+# Salidas de los spikes (contienen recortes de la cara del usuario)
+preliminaries/out/
+
+# Calibraciones propias (muestras de la mirada del usuario; mapper.joblib es un pickle)
+calibrations/
+
+# Caches de herramientas y secretos
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Documentos de diseño y notas internas (por ahora no se publican)
+.claude/

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "webcam-gaze-tracker: gaze tracking with an ordinary webcam"
+abstract: >-
+  Webcam gaze tracking with MediaPipe landmarks and an INT8 ETH-XGaze network,
+  per-user calibration with quality checks, validation of the on-screen error,
+  recording and offline reprocessing of sessions, and gaze-based pointing on Windows.
+authors:
+  - given-names: "Iván Agustín"
+    family-names: Bravo
+license: MIT
+repository-code: "https://github.com/bravoivanagustin/webcam-gaze-tracker"
+url: "https://github.com/bravoivanagustin/webcam-gaze-tracker"
+version: 0.1.0
+keywords:
+  - gaze tracking
+  - eye tracking
+  - webcam
+  - gaze estimation
+  - ETH-XGaze
+  - human-computer interaction

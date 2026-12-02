@@ -1,0 +1,62 @@
+[project]
+name = "webcam-gaze-tracker"
+version = "0.1.0"
+description = "Webcam gaze tracking: calibration, validation and gaze-controlled pointing with an appearance-based CNN."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Iván Agustín Bravo" }]
+requires-python = ">=3.14"
+dependencies = [
+    "joblib>=1.6.0",
+    "mediapipe>=1.0.1",
+    "numpy>=2.5.3",
+    "onnxruntime>=1.31.0",
+    "opencv-python>=5.0.0.93",
+    "scikit-learn>=1.9.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# La distribucion es webcam-gaze-tracker; el paquete importable, gaze_tracker.
+packages = ["src/gaze_tracker"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.17.0",
+]
+spike = [
+    "matplotlib>=3.11.2",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.31.0",
+    "openvino>=2026.4.1",
+    "ptgaze>=0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/bravoivanagustin/webcam-gaze-tracker"
+Repository = "https://github.com/bravoivanagustin/webcam-gaze-tracker"
+
+[project.scripts]
+gaze-tracker = "gaze_tracker.app.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+# Spikes descartables: no se mantienen al nivel del paquete.
+extend-exclude = ["preliminaries"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",    # el formateador acomoda el código; comentarios y textos largos quedan como están
+    "B008",    # configs por defecto en los argumentos: son dataclasses frozen (inmutables)
+    "B905",    # zip() sin strict=
+]
